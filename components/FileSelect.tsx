@@ -5,11 +5,11 @@ import { IconPlus } from '@tabler/icons-react';
 
 type Props = {
   inputRef: RefObject<HTMLInputElement | null>;
-  onChange: (e: ChangeEvent<HTMLInputElement>) => void;
+  onSelectFile: (e: ChangeEvent<HTMLInputElement>) => void;
   disabled: boolean;
 };
 
-export const FileSelect = ({ inputRef, onChange, disabled }: Props) => {
+export const FileSelect = ({ inputRef, onSelectFile, disabled }: Props) => {
   return (
     <div>
       <Input
@@ -18,7 +18,7 @@ export const FileSelect = ({ inputRef, onChange, disabled }: Props) => {
         type="file"
         multiple
         ref={inputRef}
-        onChange={onChange}
+        onChange={onSelectFile}
         disabled={disabled}
       />
 
