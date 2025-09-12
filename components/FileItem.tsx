@@ -12,7 +12,7 @@ type Props = {
 
 export const FileItem = ({ file, onRemove }: Props) => {
   return (
-    <div className="bg-grayscale-700 space-y-2 rounded-md p-4">
+    <div className="bg-grayscale-700 w-full space-y-2 rounded-md p-4">
       <div className="flex items-start justify-between">
         <div className="flex items-center gap-3">
           <IconFile size={40} className="text-primary-500" />
