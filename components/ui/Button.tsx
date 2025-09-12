@@ -10,7 +10,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: 'text-black hover:bg-gray-200 border',
-        destructive: 'bg-destructive text-white  dark:bg-destructive/60',
+        destructive: 'bg-gray-200 text-black ',
         outline:
           'border shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50',
         secondary:
@@ -22,7 +22,7 @@ const buttonVariants = cva(
       size: {
         default: 'py-2 px-3',
         sm: 'h-8 rounded-md gap-1.5 px-3 has-[>svg]:px-2.5',
-        lg: 'h-10 rounded-md px-6 has-[>svg]:px-4',
+        lg: 'rounded-md p-2 outline outline-gray-200 hover:outline-gray-400',
       },
     },
     defaultVariants: {

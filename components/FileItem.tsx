@@ -30,8 +30,12 @@ export const FileItem = ({ file, onRemove }: Props) => {
           </div>
         </div>
 
-        <Button onClick={() => onRemove(file.id)} className="bg-none p-0">
-          <IconX size={16} className="text-white" />
+        <Button
+          variant="destructive"
+          size="lg"
+          onClick={() => onRemove(file.id)}
+        >
+          <IconX size={16} />
         </Button>
       </div>
 
