@@ -9,7 +9,7 @@ type Props = {
 
 export const FileList = ({ files, onRemove }: Props) => {
   return (
-    <div className="flex min-h-20 w-full flex-col items-center justify-center gap-4">
+    <div className="flex max-h-[70vh] min-h-20 w-full flex-col items-center justify-center gap-4 overflow-y-auto">
       {files.map((file) => (
         <FileItem key={file.id} file={file} onRemove={onRemove} />
       ))}
