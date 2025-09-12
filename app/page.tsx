@@ -26,6 +26,10 @@ export default function Home() {
     }));
 
     setFiles((prevState) => [...prevState, ...selectedFiles]);
+
+    if (ref.current) {
+      e.target.value = '';
+    }
   };
 
   return (
