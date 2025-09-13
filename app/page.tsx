@@ -1,12 +1,13 @@
 'use client';
 
+import { ChangeEvent, useRef, useState } from 'react';
 import { ActionButtons } from '@/components/ActionButtons';
 import { Container } from '@/components/Container';
 import { FileList } from '@/components/FileList';
 import { FileSelect } from '@/components/FileSelect';
 import { TFile } from '@/lib/types';
 import axios from 'axios';
-import { ChangeEvent, useRef, useState } from 'react';
+import { toast } from 'react-toastify';
 
 export default function Home() {
   const [files, setFiles] = useState<TFile[]>([]);
@@ -68,14 +69,16 @@ export default function Home() {
         );
       } catch (error) {
         console.error(error);
-      }
 
-      console.log('its done');
+        toast.error('Something went wrong!');
+      }
     });
 
     await Promise.all(uploadedFiles);
 
     setIsUploading(false);
+
+    toast.success('Files have been uploaded successfully."');
   };
 
   const handleClearFiles = () => setFiles([]);
