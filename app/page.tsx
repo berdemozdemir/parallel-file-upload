@@ -35,7 +35,7 @@ export default function Home() {
     }
   };
 
-  const handleUpload = () => {
+  const handleUpload = async () => {
     if (isUploading || files.length === 0) return;
 
     setIsUploading(true);
@@ -63,17 +63,19 @@ export default function Home() {
 
         setFiles((prevState) =>
           prevState.map((file) =>
-            file.id === uploadingFile.id ? { ...file, uploadingFile } : file,
+            file.id === uploadingFile.id ? { ...file, uploaded: true } : file,
           ),
         );
       } catch (error) {
         console.error(error);
       }
 
-      await Promise.all(uploadedFiles);
-
-      setIsUploading(false);
+      console.log('its done');
     });
+
+    await Promise.all(uploadedFiles);
+
+    setIsUploading(false);
   };
 
   const handleClearFiles = () => setFiles([]);
