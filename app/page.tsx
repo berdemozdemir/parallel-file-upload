@@ -78,7 +78,7 @@ export default function Home() {
 
     setIsUploading(false);
 
-    toast.success('Files have been uploaded successfully."');
+    toast.success('Files have been uploaded successfully');
   };
 
   const handleClearFiles = () => setFiles([]);
